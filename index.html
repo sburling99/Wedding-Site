@@ -3,18 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Morgan &amp; Stephen</title>
+  <title>Morgan &amp; Stephen | June 18, 2027</title>
+  <meta name="description" content="Morgan Peterson and Stephen Burling are getting married on June 18, 2027 at The Rosette in Austin, Texas.">
+  <meta property="og:title" content="Morgan &amp; Stephen">
+  <meta property="og:description" content="Friday, June 18, 2027 at The Rosette, Austin, Texas">
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: Georgia, serif; background: #faf8f5; color: #333; text-align: center; }
-    h1 { font-weight: normal; font-size: 2.5rem; margin: 0 0 .5rem; }
-    p { font-size: 1.1rem; color: #777; }
+    @font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: swap;
+      src: url(fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 400 900; font-display: swap;
+      src: url(fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 400; font-display: swap;
+      src: url(fonts/jost-latin-400-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap;
+      src: url(fonts/jost-latin-500-normal.woff2) format("woff2"); }
+
+    :root {
+      --spruce: #EDE2C8;
+      --spruce-hi: #F6EFDD;
+      --paper: #F8F4EA;
+      --rosewood: #4A2620;
+      --rosewood-soft: #6E5148;
+      --soundhole: #22130F;
+      --inlay: #3F5E48;
+      --gold: #B98B4E;
+      --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+      --sans: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--rosewood);
+      font: 400 1.0625rem/1.6 var(--sans);
+    }
+    a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a:hover { color: var(--inlay); }
+    :focus-visible { outline: 2px solid var(--inlay); outline-offset: 3px; border-radius: 2px; }
+
+    /* Hero: the rosette */
+    .hero {
+      background: var(--spruce);
+      padding: clamp(2.5rem, 8vw, 5rem) 1rem clamp(2.5rem, 7vw, 4rem);
+      text-align: center;
+    }
+    .mark {
+      position: relative;
+      width: min(92vw, 460px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      container-type: inline-size;
+    }
+    .rosette { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .names {
+      position: absolute; inset: 0;
+      display: grid; place-content: center;
+      margin: 0;
+      font: 400 6.1cqi/1.15 var(--serif);
+      color: var(--spruce-hi);
+      letter-spacing: .01em;
+    }
+    .names .amp {
+      display: block;
+      font-style: italic;
+      font-size: .8em;
+      color: var(--gold);
+      margin: .15em 0;
+    }
+    .when {
+      margin: clamp(1.5rem, 5vw, 2.25rem) 0 .25rem;
+      font: 500 clamp(1.35rem, 4.6vw, 1.75rem)/1.25 var(--serif);
+    }
+    .where { margin: 0; font-size: 1.0625rem; color: var(--rosewood-soft); }
+
+    /* One orchestrated moment: the rosette is inlaid on load */
+    @media (prefers-reduced-motion: no-preference) {
+      .ring { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 1.6s ease-out forwards; }
+      .mosaic { transform-origin: 200px 200px; opacity: 0; animation: inlay 1.4s .35s cubic-bezier(.2,.7,.2,1) forwards; }
+      .names { opacity: 0; animation: fade .9s 1.1s ease forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes inlay { from { opacity: 0; transform: rotate(-14deg); } to { opacity: 1; transform: none; } }
+      @keyframes fade { to { opacity: 1; } }
+    }
+
+    /* Details */
+    main { max-width: 36rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    section { padding: 2.75rem 0 0; }
+    section + section {
+      margin-top: 2.75rem;
+      /* purfling: the banded strip that edges a guitar's top */
+      background:
+        linear-gradient(var(--rosewood), var(--rosewood)) top / 100% 1px no-repeat,
+        linear-gradient(var(--gold), var(--gold)) 0 3px / 100% 1px no-repeat,
+        linear-gradient(var(--inlay), var(--inlay)) 0 6px / 100% 1px no-repeat;
+    }
+    h2 { font: 400 clamp(1.75rem, 6vw, 2.125rem)/1.15 var(--serif); margin: 0 0 1rem; }
+    p { margin: 0 0 .9rem; }
+    .muted { color: var(--rosewood-soft); }
+
+    dl { margin: 0; display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem 1rem; }
+    dt { font-weight: 500; color: var(--inlay); }
+    dd { margin: 0; }
+    @media (max-width: 26rem) {
+      dl { grid-template-columns: 1fr; gap: .1rem; }
+      dd + dt { margin-top: .9rem; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      font: italic 400 1.125rem/1.4 var(--serif);
+      color: var(--rosewood-soft);
+    }
   </style>
 </head>
 <body>
+  <header class="hero">
+    <div class="mark">
+      <svg class="rosette" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="118" fill="var(--soundhole)"/><circle class="ring" cx="200" cy="200" r="124" fill="none" stroke="var(--rosewood)" stroke-width="1.5"/><circle class="ring" cx="200" cy="200" r="129" fill="none" stroke="var(--inlay)" stroke-width="1"/><g class="mosaic"><path d="M200.00 66.00L200.00 53.00A147 147 0 0 1 209.61 53.31L208.76 66.29A134 134 0 0 0 200.00 66.00Z" fill="var(--rosewood)"/><path d="M200.00 53.00L200.00 40.00A160 160 0 0 1 210.46 40.34L209.61 53.31A147 147 0 0 0 200.00 53.00Z" fill="var(--inlay)"/><path d="M208.76 66.29L209.61 53.31A147 147 0 0 1 219.19 54.26L217.49 67.15A134 134 0 0 0 208.76 66.29Z" fill="var(--gold)"/><path d="M209.61 53.31L210.46 40.34A160 160 0 0 1 220.88 41.37L219.19 54.26A147 147 0 0 0 209.61 53.31Z" fill="var(--spruce-hi)"/><path d="M217.49 67.15L219.19 54.26A147 147 0 0 1 228.68 55.82L226.14 68.57A134 134 0 0 0 217.49 67.15Z" fill="var(--inlay)"/><path d="M219.19 54.26L220.88 41.37A160 160 0 0 1 231.21 43.07L228.68 55.82A147 147 0 0 0 219.19 54.26Z" fill="var(--rosewood)"/><path d="M226.14 68.57L228.68 55.82A147 147 0 0 1 238.05 58.01L234.68 70.57A134 134 0 0 0 226.14 68.57Z" fill="var(--spruce-hi)"/><path d="M228.68 55.82L231.21 43.07A160 160 0 0 1 241.41 45.45L238.05 58.01A147 147 0 0 0 228.68 55.82Z" fill="var(--gold)"/><path d="M234.68 70.57L238.05 58.01A147 147 0 0 1 247.25 60.80L243.07 73.11A134 134 0 0 0 234.68 70.57Z" fill="var(--rosewood)"/><path d="M238.05 58.01L241.41 45.45A160 160 0 0 1 251.43 48.49L247.25 60.80A147 147 0 0 0 238.05 58.01Z" fill="var(--inlay)"/><path d="M243.07 73.11L247.25 60.80A147 147 0 0 1 256.25 64.19L251.28 76.20A134 134 0 0 0 243.07 73.11Z" fill="var(--gold)"/><path d="M247.25 60.80L251.43 48.49A160 160 0 0 1 261.23 52.18L256.25 64.19A147 147 0 0 0 247.25 60.80Z" fill="var(--spruce-hi)"/><path d="M251.28 76.20L256.25 64.19A147 147 0 0 1 265.02 68.16L259.27 79.82A134 134 0 0 0 251.28 76.20Z" fill="var(--inlay)"/><path d="M256.25 64.19L261.23 52.18A160 160 0 0 1 270.77 56.50L265.02 68.16A147 147 0 0 0 256.25 64.19Z" fill="var(--rosewood)"/><path d="M259.27 79.82L265.02 68.16A147 147 0 0 1 273.50 72.69L267.00 83.95A134 134 0 0 0 259.27 79.82Z" fill="var(--spruce-hi)"/><path d="M265.02 68.16L270.77 56.50A160 160 0 0 1 280.00 61.44L273.50 72.69A147 147 0 0 0 265.02 68.16Z" fill="var(--gold)"/><path d="M267.00 83.95L273.50 72.69A147 147 0 0 1 281.67 77.77L274.45 88.58A134 134 0 0 0 267.00 83.95Z" fill="var(--rosewood)"/><path d="M273.50 72.69L280.00 61.44A160 160 0 0 1 288.89 66.96L281.67 77.77A147 147 0 0 0 273.50 72.69Z" fill="var(--inlay)"/><path d="M274.45 88.58L281.67 77.77A147 147 0 0 1 289.49 83.38L281.57 93.69A134 134 0 0 0 274.45 88.58Z" fill="var(--gold)"/><path d="M281.67 77.77L288.89 66.96A160 160 0 0 1 297.40 73.06L289.49 83.38A147 147 0 0 0 281.67 77.77Z" fill="var(--spruce-hi)"/><path d="M281.57 93.69L289.49 83.38A147 147 0 0 1 296.92 89.48L288.35 99.25A134 134 0 0 0 281.57 93.69Z" fill="var(--inlay)"/><path d="M289.49 83.38L297.40 73.06A160 160 0 0 1 305.50 79.71L296.92 89.48A147 147 0 0 0 289.49 83.38Z" fill="var(--rosewood)"/><path d="M288.35 99.25L296.92 89.48A147 147 0 0 1 303.94 96.06L294.75 105.25A134 134 0 0 0 288.35 99.25Z" fill="var(--spruce-hi)"/><path d="M296.92 89.48L305.50 79.71A160 160 0 0 1 313.14 86.86L303.94 96.06A147 147 0 0 0 296.92 89.48Z" fill="var(--gold)"/><path d="M294.75 105.25L303.94 96.06A147 147 0 0 1 310.52 103.08L300.75 111.65A134 134 0 0 0 294.75 105.25Z" fill="var(--rosewood)"/><path d="M303.94 96.06L313.14 86.86A160 160 0 0 1 320.29 94.50L310.52 103.08A147 147 0 0 0 303.94 96.06Z" fill="var(--inlay)"/><path d="M300.75 111.65L310.52 103.08A147 147 0 0 1 316.62 110.51L306.31 118.43A134 134 0 0 0 300.75 111.65Z" fill="var(--gold)"/><path d="M310.52 103.08L320.29 94.50A160 160 0 0 1 326.94 102.60L316.62 110.51A147 147 0 0 0 310.52 103.08Z" fill="var(--spruce-hi)"/><path d="M306.31 118.43L316.62 110.51A147 147 0 0 1 322.23 118.33L311.42 125.55A134 134 0 0 0 306.31 118.43Z" fill="var(--inlay)"/><path d="M316.62 110.51L326.94 102.60A160 160 0 0 1 333.04 111.11L322.23 118.33A147 147 0 0 0 316.62 110.51Z" fill="var(--rosewood)"/><path d="M311.42 125.55L322.23 118.33A147 147 0 0 1 327.31 126.50L316.05 133.00A134 134 0 0 0 311.42 125.55Z" fill="var(--spruce-hi)"/><path d="M322.23 118.33L333.04 111.11A160 160 0 0 1 338.56 120.00L327.31 126.50A147 147 0 0 0 322.23 118.33Z" fill="var(--gold)"/><path d="M316.05 133.00L327.31 126.50A147 147 0 0 1 331.84 134.98L320.18 140.73A134 134 0 0 0 316.05 133.00Z" fill="var(--rosewood)"/><path d="M327.31 126.50L338.56 120.00A160 160 0 0 1 343.50 129.23L331.84 134.98A147 147 0 0 0 327.31 126.50Z" fill="var(--inlay)"/><path d="M320.18 140.73L331.84 134.98A147 147 0 0 1 335.81 143.75L323.80 148.72A134 134 0 0 0 320.18 140.73Z" fill="var(--gold)"/><path d="M331.84 134.98L343.50 129.23A160 160 0 0 1 347.82 138.77L335.81 143.75A147 147 0 0 0 331.84 134.98Z" fill="var(--spruce-hi)"/><path d="M323.80 148.72L335.81 143.75A147 147 0 0 1 339.20 152.75L326.89 156.93A134 134 0 0 0 323.80 148.72Z" fill="var(--inlay)"/><path d="M335.81 143.75L347.82 138.77A160 160 0 0 1 351.51 148.57L339.20 152.75A147 147 0 0 0 335.81 143.75Z" fill="var(--rosewood)"/><path d="M326.89 156.93L339.20 152.75A147 147 0 0 1 341.99 161.95L329.43 165.32A134 134 0 0 0 326.89 156.93Z" fill="var(--spruce-hi)"/><path d="M339.20 152.75L351.51 148.57A160 160 0 0 1 354.55 158.59L341.99 161.95A147 147 0 0 0 339.20 152.75Z" fill="var(--gold)"/><path d="M329.43 165.32L341.99 161.95A147 147 0 0 1 344.18 171.32L331.43 173.86A134 134 0 0 0 329.43 165.32Z" fill="var(--rosewood)"/><path d="M341.99 161.95L354.55 158.59A160 160 0 0 1 356.93 168.79L344.18 171.32A147 147 0 0 0 341.99 161.95Z" fill="var(--inlay)"/><path d="M331.43 173.86L344.18 171.32A147 147 0 0 1 345.74 180.81L332.85 182.51A134 134 0 0 0 331.43 173.86Z" fill="var(--gold)"/><path d="M344.18 171.32L356.93 168.79A160 160 0 0 1 358.63 179.12L345.74 180.81A147 147 0 0 0 344.18 171.32Z" fill="var(--spruce-hi)"/><path d="M332.85 182.51L345.74 180.81A147 147 0 0 1 346.69 190.39L333.71 191.24A134 134 0 0 0 332.85 182.51Z" fill="var(--inlay)"/><path d="M345.74 180.81L358.63 179.12A160 160 0 0 1 359.66 189.54L346.69 190.39A147 147 0 0 0 345.74 180.81Z" fill="var(--rosewood)"/><path d="M333.71 191.24L346.69 190.39A147 147 0 0 1 347.00 200.00L334.00 200.00A134 134 0 0 0 333.71 191.24Z" fill="var(--spruce-hi)"/><path d="M346.69 190.39L359.66 189.54A160 160 0 0 1 360.00 200.00L347.00 200.00A147 147 0 0 0 346.69 190.39Z" fill="var(--gold)"/><path d="M334.00 200.00L347.00 200.00A147 147 0 0 1 346.69 209.61L333.71 208.76A134 134 0 0 0 334.00 200.00Z" fill="var(--rosewood)"/><path d="M347.00 200.00L360.00 200.00A160 160 0 0 1 359.66 210.46L346.69 209.61A147 147 0 0 0 347.00 200.00Z" fill="var(--inlay)"/><path d="M333.71 208.76L346.69 209.61A147 147 0 0 1 345.74 219.19L332.85 217.49A134 134 0 0 0 333.71 208.76Z" fill="var(--gold)"/><path d="M346.69 209.61L359.66 210.46A160 160 0 0 1 358.63 220.88L345.74 219.19A147 147 0 0 0 346.69 209.61Z" fill="var(--spruce-hi)"/><path d="M332.85 217.49L345.74 219.19A147 147 0 0 1 344.18 228.68L331.43 226.14A134 134 0 0 0 332.85 217.49Z" fill="var(--inlay)"/><path d="M345.74 219.19L358.63 220.88A160 160 0 0 1 356.93 231.21L344.18 228.68A147 147 0 0 0 345.74 219.19Z" fill="var(--rosewood)"/><path d="M331.43 226.14L344.18 228.68A147 147 0 0 1 341.99 238.05L329.43 234.68A134 134 0 0 0 331.43 226.14Z" fill="var(--spruce-hi)"/><path d="M344.18 228.68L356.93 231.21A160 160 0 0 1 354.55 241.41L341.99 238.05A147 147 0 0 0 344.18 228.68Z" fill="var(--gold)"/><path d="M329.43 234.68L341.99 238.05A147 147 0 0 1 339.20 247.25L326.89 243.07A134 134 0 0 0 329.43 234.68Z" fill="var(--rosewood)"/><path d="M341.99 238.05L354.55 241.41A160 160 0 0 1 351.51 251.43L339.20 247.25A147 147 0 0 0 341.99 238.05Z" fill="var(--inlay)"/><path d="M326.89 243.07L339.20 247.25A147 147 0 0 1 335.81 256.25L323.80 251.28A134 134 0 0 0 326.89 243.07Z" fill="var(--gold)"/><path d="M339.20 247.25L351.51 251.43A160 160 0 0 1 347.82 261.23L335.81 256.25A147 147 0 0 0 339.20 247.25Z" fill="var(--spruce-hi)"/><path d="M323.80 251.28L335.81 256.25A147 147 0 0 1 331.84 265.02L320.18 259.27A134 134 0 0 0 323.80 251.28Z" fill="var(--inlay)"/><path d="M335.81 256.25L347.82 261.23A160 160 0 0 1 343.50 270.77L331.84 265.02A147 147 0 0 0 335.81 256.25Z" fill="var(--rosewood)"/><path d="M320.18 259.27L331.84 265.02A147 147 0 0 1 327.31 273.50L316.05 267.00A134 134 0 0 0 320.18 259.27Z" fill="var(--spruce-hi)"/><path d="M331.84 265.02L343.50 270.77A160 160 0 0 1 338.56 280.00L327.31 273.50A147 147 0 0 0 331.84 265.02Z" fill="var(--gold)"/><path d="M316.05 267.00L327.31 273.50A147 147 0 0 1 322.23 281.67L311.42 274.45A134 134 0 0 0 316.05 267.00Z" fill="var(--rosewood)"/><path d="M327.31 273.50L338.56 280.00A160 160 0 0 1 333.04 288.89L322.23 281.67A147 147 0 0 0 327.31 273.50Z" fill="var(--inlay)"/><path d="M311.42 274.45L322.23 281.67A147 147 0 0 1 316.62 289.49L306.31 281.57A134 134 0 0 0 311.42 274.45Z" fill="var(--gold)"/><path d="M322.23 281.67L333.04 288.89A160 160 0 0 1 326.94 297.40L316.62 289.49A147 147 0 0 0 322.23 281.67Z" fill="var(--spruce-hi)"/><path d="M306.31 281.57L316.62 289.49A147 147 0 0 1 310.52 296.92L300.75 288.35A134 134 0 0 0 306.31 281.57Z" fill="var(--inlay)"/><path d="M316.62 289.49L326.94 297.40A160 160 0 0 1 320.29 305.50L310.52 296.92A147 147 0 0 0 316.62 289.49Z" fill="var(--rosewood)"/><path d="M300.75 288.35L310.52 296.92A147 147 0 0 1 303.94 303.94L294.75 294.75A134 134 0 0 0 300.75 288.35Z" fill="var(--spruce-hi)"/><path d="M310.52 296.92L320.29 305.50A160 160 0 0 1 313.14 313.14L303.94 303.94A147 147 0 0 0 310.52 296.92Z" fill="var(--gold)"/><path d="M294.75 294.75L303.94 303.94A147 147 0 0 1 296.92 310.52L288.35 300.75A134 134 0 0 0 294.75 294.75Z" fill="var(--rosewood)"/><path d="M303.94 303.94L313.14 313.14A160 160 0 0 1 305.50 320.29L296.92 310.52A147 147 0 0 0 303.94 303.94Z" fill="var(--inlay)"/><path d="M288.35 300.75L296.92 310.52A147 147 0 0 1 289.49 316.62L281.57 306.31A134 134 0 0 0 288.35 300.75Z" fill="var(--gold)"/><path d="M296.92 310.52L305.50 320.29A160 160 0 0 1 297.40 326.94L289.49 316.62A147 147 0 0 0 296.92 310.52Z" fill="var(--spruce-hi)"/><path d="M281.57 306.31L289.49 316.62A147 147 0 0 1 281.67 322.23L274.45 311.42A134 134 0 0 0 281.57 306.31Z" fill="var(--inlay)"/><path d="M289.49 316.62L297.40 326.94A160 160 0 0 1 288.89 333.04L281.67 322.23A147 147 0 0 0 289.49 316.62Z" fill="var(--rosewood)"/><path d="M274.45 311.42L281.67 322.23A147 147 0 0 1 273.50 327.31L267.00 316.05A134 134 0 0 0 274.45 311.42Z" fill="var(--spruce-hi)"/><path d="M281.67 322.23L288.89 333.04A160 160 0 0 1 280.00 338.56L273.50 327.31A147 147 0 0 0 281.67 322.23Z" fill="var(--gold)"/><path d="M267.00 316.05L273.50 327.31A147 147 0 0 1 265.02 331.84L259.27 320.18A134 134 0 0 0 267.00 316.05Z" fill="var(--rosewood)"/><path d="M273.50 327.31L280.00 338.56A160 160 0 0 1 270.77 343.50L265.02 331.84A147 147 0 0 0 273.50 327.31Z" fill="var(--inlay)"/><path d="M259.27 320.18L265.02 331.84A147 147 0 0 1 256.25 335.81L251.28 323.80A134 134 0 0 0 259.27 320.18Z" fill="var(--gold)"/><path d="M265.02 331.84L270.77 343.50A160 160 0 0 1 261.23 347.82L256.25 335.81A147 147 0 0 0 265.02 331.84Z" fill="var(--spruce-hi)"/><path d="M251.28 323.80L256.25 335.81A147 147 0 0 1 247.25 339.20L243.07 326.89A134 134 0 0 0 251.28 323.80Z" fill="var(--inlay)"/><path d="M256.25 335.81L261.23 347.82A160 160 0 0 1 251.43 351.51L247.25 339.20A147 147 0 0 0 256.25 335.81Z" fill="var(--rosewood)"/><path d="M243.07 326.89L247.25 339.20A147 147 0 0 1 238.05 341.99L234.68 329.43A134 134 0 0 0 243.07 326.89Z" fill="var(--spruce-hi)"/><path d="M247.25 339.20L251.43 351.51A160 160 0 0 1 241.41 354.55L238.05 341.99A147 147 0 0 0 247.25 339.20Z" fill="var(--gold)"/><path d="M234.68 329.43L238.05 341.99A147 147 0 0 1 228.68 344.18L226.14 331.43A134 134 0 0 0 234.68 329.43Z" fill="var(--rosewood)"/><path d="M238.05 341.99L241.41 354.55A160 160 0 0 1 231.21 356.93L228.68 344.18A147 147 0 0 0 238.05 341.99Z" fill="var(--inlay)"/><path d="M226.14 331.43L228.68 344.18A147 147 0 0 1 219.19 345.74L217.49 332.85A134 134 0 0 0 226.14 331.43Z" fill="var(--gold)"/><path d="M228.68 344.18L231.21 356.93A160 160 0 0 1 220.88 358.63L219.19 345.74A147 147 0 0 0 228.68 344.18Z" fill="var(--spruce-hi)"/><path d="M217.49 332.85L219.19 345.74A147 147 0 0 1 209.61 346.69L208.76 333.71A134 134 0 0 0 217.49 332.85Z" fill="var(--inlay)"/><path d="M219.19 345.74L220.88 358.63A160 160 0 0 1 210.46 359.66L209.61 346.69A147 147 0 0 0 219.19 345.74Z" fill="var(--rosewood)"/><path d="M208.76 333.71L209.61 346.69A147 147 0 0 1 200.00 347.00L200.00 334.00A134 134 0 0 0 208.76 333.71Z" fill="var(--spruce-hi)"/><path d="M209.61 346.69L210.46 359.66A160 160 0 0 1 200.00 360.00L200.00 347.00A147 147 0 0 0 209.61 346.69Z" fill="var(--gold)"/><path d="M200.00 334.00L200.00 347.00A147 147 0 0 1 190.39 346.69L191.24 333.71A134 134 0 0 0 200.00 334.00Z" fill="var(--rosewood)"/><path d="M200.00 347.00L200.00 360.00A160 160 0 0 1 189.54 359.66L190.39 346.69A147 147 0 0 0 200.00 347.00Z" fill="var(--inlay)"/><path d="M191.24 333.71L190.39 346.69A147 147 0 0 1 180.81 345.74L182.51 332.85A134 134 0 0 0 191.24 333.71Z" fill="var(--gold)"/><path d="M190.39 346.69L189.54 359.66A160 160 0 0 1 179.12 358.63L180.81 345.74A147 147 0 0 0 190.39 346.69Z" fill="var(--spruce-hi)"/><path d="M182.51 332.85L180.81 345.74A147 147 0 0 1 171.32 344.18L173.86 331.43A134 134 0 0 0 182.51 332.85Z" fill="var(--inlay)"/><path d="M180.81 345.74L179.12 358.63A160 160 0 0 1 168.79 356.93L171.32 344.18A147 147 0 0 0 180.81 345.74Z" fill="var(--rosewood)"/><path d="M173.86 331.43L171.32 344.18A147 147 0 0 1 161.95 341.99L165.32 329.43A134 134 0 0 0 173.86 331.43Z" fill="var(--spruce-hi)"/><path d="M171.32 344.18L168.79 356.93A160 160 0 0 1 158.59 354.55L161.95 341.99A147 147 0 0 0 171.32 344.18Z" fill="var(--gold)"/><path d="M165.32 329.43L161.95 341.99A147 147 0 0 1 152.75 339.20L156.93 326.89A134 134 0 0 0 165.32 329.43Z" fill="var(--rosewood)"/><path d="M161.95 341.99L158.59 354.55A160 160 0 0 1 148.57 351.51L152.75 339.20A147 147 0 0 0 161.95 341.99Z" fill="var(--inlay)"/><path d="M156.93 326.89L152.75 339.20A147 147 0 0 1 143.75 335.81L148.72 323.80A134 134 0 0 0 156.93 326.89Z" fill="var(--gold)"/><path d="M152.75 339.20L148.57 351.51A160 160 0 0 1 138.77 347.82L143.75 335.81A147 147 0 0 0 152.75 339.20Z" fill="var(--spruce-hi)"/><path d="M148.72 323.80L143.75 335.81A147 147 0 0 1 134.98 331.84L140.73 320.18A134 134 0 0 0 148.72 323.80Z" fill="var(--inlay)"/><path d="M143.75 335.81L138.77 347.82A160 160 0 0 1 129.23 343.50L134.98 331.84A147 147 0 0 0 143.75 335.81Z" fill="var(--rosewood)"/><path d="M140.73 320.18L134.98 331.84A147 147 0 0 1 126.50 327.31L133.00 316.05A134 134 0 0 0 140.73 320.18Z" fill="var(--spruce-hi)"/><path d="M134.98 331.84L129.23 343.50A160 160 0 0 1 120.00 338.56L126.50 327.31A147 147 0 0 0 134.98 331.84Z" fill="var(--gold)"/><path d="M133.00 316.05L126.50 327.31A147 147 0 0 1 118.33 322.23L125.55 311.42A134 134 0 0 0 133.00 316.05Z" fill="var(--rosewood)"/><path d="M126.50 327.31L120.00 338.56A160 160 0 0 1 111.11 333.04L118.33 322.23A147 147 0 0 0 126.50 327.31Z" fill="var(--inlay)"/><path d="M125.55 311.42L118.33 322.23A147 147 0 0 1 110.51 316.62L118.43 306.31A134 134 0 0 0 125.55 311.42Z" fill="var(--gold)"/><path d="M118.33 322.23L111.11 333.04A160 160 0 0 1 102.60 326.94L110.51 316.62A147 147 0 0 0 118.33 322.23Z" fill="var(--spruce-hi)"/><path d="M118.43 306.31L110.51 316.62A147 147 0 0 1 103.08 310.52L111.65 300.75A134 134 0 0 0 118.43 306.31Z" fill="var(--inlay)"/><path d="M110.51 316.62L102.60 326.94A160 160 0 0 1 94.50 320.29L103.08 310.52A147 147 0 0 0 110.51 316.62Z" fill="var(--rosewood)"/><path d="M111.65 300.75L103.08 310.52A147 147 0 0 1 96.06 303.94L105.25 294.75A134 134 0 0 0 111.65 300.75Z" fill="var(--spruce-hi)"/><path d="M103.08 310.52L94.50 320.29A160 160 0 0 1 86.86 313.14L96.06 303.94A147 147 0 0 0 103.08 310.52Z" fill="var(--gold)"/><path d="M105.25 294.75L96.06 303.94A147 147 0 0 1 89.48 296.92L99.25 288.35A134 134 0 0 0 105.25 294.75Z" fill="var(--rosewood)"/><path d="M96.06 303.94L86.86 313.14A160 160 0 0 1 79.71 305.50L89.48 296.92A147 147 0 0 0 96.06 303.94Z" fill="var(--inlay)"/><path d="M99.25 288.35L89.48 296.92A147 147 0 0 1 83.38 289.49L93.69 281.57A134 134 0 0 0 99.25 288.35Z" fill="var(--gold)"/><path d="M89.48 296.92L79.71 305.50A160 160 0 0 1 73.06 297.40L83.38 289.49A147 147 0 0 0 89.48 296.92Z" fill="var(--spruce-hi)"/><path d="M93.69 281.57L83.38 289.49A147 147 0 0 1 77.77 281.67L88.58 274.45A134 134 0 0 0 93.69 281.57Z" fill="var(--inlay)"/><path d="M83.38 289.49L73.06 297.40A160 160 0 0 1 66.96 288.89L77.77 281.67A147 147 0 0 0 83.38 289.49Z" fill="var(--rosewood)"/><path d="M88.58 274.45L77.77 281.67A147 147 0 0 1 72.69 273.50L83.95 267.00A134 134 0 0 0 88.58 274.45Z" fill="var(--spruce-hi)"/><path d="M77.77 281.67L66.96 288.89A160 160 0 0 1 61.44 280.00L72.69 273.50A147 147 0 0 0 77.77 281.67Z" fill="var(--gold)"/><path d="M83.95 267.00L72.69 273.50A147 147 0 0 1 68.16 265.02L79.82 259.27A134 134 0 0 0 83.95 267.00Z" fill="var(--rosewood)"/><path d="M72.69 273.50L61.44 280.00A160 160 0 0 1 56.50 270.77L68.16 265.02A147 147 0 0 0 72.69 273.50Z" fill="var(--inlay)"/><path d="M79.82 259.27L68.16 265.02A147 147 0 0 1 64.19 256.25L76.20 251.28A134 134 0 0 0 79.82 259.27Z" fill="var(--gold)"/><path d="M68.16 265.02L56.50 270.77A160 160 0 0 1 52.18 261.23L64.19 256.25A147 147 0 0 0 68.16 265.02Z" fill="var(--spruce-hi)"/><path d="M76.20 251.28L64.19 256.25A147 147 0 0 1 60.80 247.25L73.11 243.07A134 134 0 0 0 76.20 251.28Z" fill="var(--inlay)"/><path d="M64.19 256.25L52.18 261.23A160 160 0 0 1 48.49 251.43L60.80 247.25A147 147 0 0 0 64.19 256.25Z" fill="var(--rosewood)"/><path d="M73.11 243.07L60.80 247.25A147 147 0 0 1 58.01 238.05L70.57 234.68A134 134 0 0 0 73.11 243.07Z" fill="var(--spruce-hi)"/><path d="M60.80 247.25L48.49 251.43A160 160 0 0 1 45.45 241.41L58.01 238.05A147 147 0 0 0 60.80 247.25Z" fill="var(--gold)"/><path d="M70.57 234.68L58.01 238.05A147 147 0 0 1 55.82 228.68L68.57 226.14A134 134 0 0 0 70.57 234.68Z" fill="var(--rosewood)"/><path d="M58.01 238.05L45.45 241.41A160 160 0 0 1 43.07 231.21L55.82 228.68A147 147 0 0 0 58.01 238.05Z" fill="var(--inlay)"/><path d="M68.57 226.14L55.82 228.68A147 147 0 0 1 54.26 219.19L67.15 217.49A134 134 0 0 0 68.57 226.14Z" fill="var(--gold)"/><path d="M55.82 228.68L43.07 231.21A160 160 0 0 1 41.37 220.88L54.26 219.19A147 147 0 0 0 55.82 228.68Z" fill="var(--spruce-hi)"/><path d="M67.15 217.49L54.26 219.19A147 147 0 0 1 53.31 209.61L66.29 208.76A134 134 0 0 0 67.15 217.49Z" fill="var(--inlay)"/><path d="M54.26 219.19L41.37 220.88A160 160 0 0 1 40.34 210.46L53.31 209.61A147 147 0 0 0 54.26 219.19Z" fill="var(--rosewood)"/><path d="M66.29 208.76L53.31 209.61A147 147 0 0 1 53.00 200.00L66.00 200.00A134 134 0 0 0 66.29 208.76Z" fill="var(--spruce-hi)"/><path d="M53.31 209.61L40.34 210.46A160 160 0 0 1 40.00 200.00L53.00 200.00A147 147 0 0 0 53.31 209.61Z" fill="var(--gold)"/><path d="M66.00 200.00L53.00 200.00A147 147 0 0 1 53.31 190.39L66.29 191.24A134 134 0 0 0 66.00 200.00Z" fill="var(--rosewood)"/><path d="M53.00 200.00L40.00 200.00A160 160 0 0 1 40.34 189.54L53.31 190.39A147 147 0 0 0 53.00 200.00Z" fill="var(--inlay)"/><path d="M66.29 191.24L53.31 190.39A147 147 0 0 1 54.26 180.81L67.15 182.51A134 134 0 0 0 66.29 191.24Z" fill="var(--gold)"/><path d="M53.31 190.39L40.34 189.54A160 160 0 0 1 41.37 179.12L54.26 180.81A147 147 0 0 0 53.31 190.39Z" fill="var(--spruce-hi)"/><path d="M67.15 182.51L54.26 180.81A147 147 0 0 1 55.82 171.32L68.57 173.86A134 134 0 0 0 67.15 182.51Z" fill="var(--inlay)"/><path d="M54.26 180.81L41.37 179.12A160 160 0 0 1 43.07 168.79L55.82 171.32A147 147 0 0 0 54.26 180.81Z" fill="var(--rosewood)"/><path d="M68.57 173.86L55.82 171.32A147 147 0 0 1 58.01 161.95L70.57 165.32A134 134 0 0 0 68.57 173.86Z" fill="var(--spruce-hi)"/><path d="M55.82 171.32L43.07 168.79A160 160 0 0 1 45.45 158.59L58.01 161.95A147 147 0 0 0 55.82 171.32Z" fill="var(--gold)"/><path d="M70.57 165.32L58.01 161.95A147 147 0 0 1 60.80 152.75L73.11 156.93A134 134 0 0 0 70.57 165.32Z" fill="var(--rosewood)"/><path d="M58.01 161.95L45.45 158.59A160 160 0 0 1 48.49 148.57L60.80 152.75A147 147 0 0 0 58.01 161.95Z" fill="var(--inlay)"/><path d="M73.11 156.93L60.80 152.75A147 147 0 0 1 64.19 143.75L76.20 148.72A134 134 0 0 0 73.11 156.93Z" fill="var(--gold)"/><path d="M60.80 152.75L48.49 148.57A160 160 0 0 1 52.18 138.77L64.19 143.75A147 147 0 0 0 60.80 152.75Z" fill="var(--spruce-hi)"/><path d="M76.20 148.72L64.19 143.75A147 147 0 0 1 68.16 134.98L79.82 140.73A134 134 0 0 0 76.20 148.72Z" fill="var(--inlay)"/><path d="M64.19 143.75L52.18 138.77A160 160 0 0 1 56.50 129.23L68.16 134.98A147 147 0 0 0 64.19 143.75Z" fill="var(--rosewood)"/><path d="M79.82 140.73L68.16 134.98A147 147 0 0 1 72.69 126.50L83.95 133.00A134 134 0 0 0 79.82 140.73Z" fill="var(--spruce-hi)"/><path d="M68.16 134.98L56.50 129.23A160 160 0 0 1 61.44 120.00L72.69 126.50A147 147 0 0 0 68.16 134.98Z" fill="var(--gold)"/><path d="M83.95 133.00L72.69 126.50A147 147 0 0 1 77.77 118.33L88.58 125.55A134 134 0 0 0 83.95 133.00Z" fill="var(--rosewood)"/><path d="M72.69 126.50L61.44 120.00A160 160 0 0 1 66.96 111.11L77.77 118.33A147 147 0 0 0 72.69 126.50Z" fill="var(--inlay)"/><path d="M88.58 125.55L77.77 118.33A147 147 0 0 1 83.38 110.51L93.69 118.43A134 134 0 0 0 88.58 125.55Z" fill="var(--gold)"/><path d="M77.77 118.33L66.96 111.11A160 160 0 0 1 73.06 102.60L83.38 110.51A147 147 0 0 0 77.77 118.33Z" fill="var(--spruce-hi)"/><path d="M93.69 118.43L83.38 110.51A147 147 0 0 1 89.48 103.08L99.25 111.65A134 134 0 0 0 93.69 118.43Z" fill="var(--inlay)"/><path d="M83.38 110.51L73.06 102.60A160 160 0 0 1 79.71 94.50L89.48 103.08A147 147 0 0 0 83.38 110.51Z" fill="var(--rosewood)"/><path d="M99.25 111.65L89.48 103.08A147 147 0 0 1 96.06 96.06L105.25 105.25A134 134 0 0 0 99.25 111.65Z" fill="var(--spruce-hi)"/><path d="M89.48 103.08L79.71 94.50A160 160 0 0 1 86.86 86.86L96.06 96.06A147 147 0 0 0 89.48 103.08Z" fill="var(--gold)"/><path d="M105.25 105.25L96.06 96.06A147 147 0 0 1 103.08 89.48L111.65 99.25A134 134 0 0 0 105.25 105.25Z" fill="var(--rosewood)"/><path d="M96.06 96.06L86.86 86.86A160 160 0 0 1 94.50 79.71L103.08 89.48A147 147 0 0 0 96.06 96.06Z" fill="var(--inlay)"/><path d="M111.65 99.25L103.08 89.48A147 147 0 0 1 110.51 83.38L118.43 93.69A134 134 0 0 0 111.65 99.25Z" fill="var(--gold)"/><path d="M103.08 89.48L94.50 79.71A160 160 0 0 1 102.60 73.06L110.51 83.38A147 147 0 0 0 103.08 89.48Z" fill="var(--spruce-hi)"/><path d="M118.43 93.69L110.51 83.38A147 147 0 0 1 118.33 77.77L125.55 88.58A134 134 0 0 0 118.43 93.69Z" fill="var(--inlay)"/><path d="M110.51 83.38L102.60 73.06A160 160 0 0 1 111.11 66.96L118.33 77.77A147 147 0 0 0 110.51 83.38Z" fill="var(--rosewood)"/><path d="M125.55 88.58L118.33 77.77A147 147 0 0 1 126.50 72.69L133.00 83.95A134 134 0 0 0 125.55 88.58Z" fill="var(--spruce-hi)"/><path d="M118.33 77.77L111.11 66.96A160 160 0 0 1 120.00 61.44L126.50 72.69A147 147 0 0 0 118.33 77.77Z" fill="var(--gold)"/><path d="M133.00 83.95L126.50 72.69A147 147 0 0 1 134.98 68.16L140.73 79.82A134 134 0 0 0 133.00 83.95Z" fill="var(--rosewood)"/><path d="M126.50 72.69L120.00 61.44A160 160 0 0 1 129.23 56.50L134.98 68.16A147 147 0 0 0 126.50 72.69Z" fill="var(--inlay)"/><path d="M140.73 79.82L134.98 68.16A147 147 0 0 1 143.75 64.19L148.72 76.20A134 134 0 0 0 140.73 79.82Z" fill="var(--gold)"/><path d="M134.98 68.16L129.23 56.50A160 160 0 0 1 138.77 52.18L143.75 64.19A147 147 0 0 0 134.98 68.16Z" fill="var(--spruce-hi)"/><path d="M148.72 76.20L143.75 64.19A147 147 0 0 1 152.75 60.80L156.93 73.11A134 134 0 0 0 148.72 76.20Z" fill="var(--inlay)"/><path d="M143.75 64.19L138.77 52.18A160 160 0 0 1 148.57 48.49L152.75 60.80A147 147 0 0 0 143.75 64.19Z" fill="var(--rosewood)"/><path d="M156.93 73.11L152.75 60.80A147 147 0 0 1 161.95 58.01L165.32 70.57A134 134 0 0 0 156.93 73.11Z" fill="var(--spruce-hi)"/><path d="M152.75 60.80L148.57 48.49A160 160 0 0 1 158.59 45.45L161.95 58.01A147 147 0 0 0 152.75 60.80Z" fill="var(--gold)"/><path d="M165.32 70.57L161.95 58.01A147 147 0 0 1 171.32 55.82L173.86 68.57A134 134 0 0 0 165.32 70.57Z" fill="var(--rosewood)"/><path d="M161.95 58.01L158.59 45.45A160 160 0 0 1 168.79 43.07L171.32 55.82A147 147 0 0 0 161.95 58.01Z" fill="var(--inlay)"/><path d="M173.86 68.57L171.32 55.82A147 147 0 0 1 180.81 54.26L182.51 67.15A134 134 0 0 0 173.86 68.57Z" fill="var(--gold)"/><path d="M171.32 55.82L168.79 43.07A160 160 0 0 1 179.12 41.37L180.81 54.26A147 147 0 0 0 171.32 55.82Z" fill="var(--spruce-hi)"/><path d="M182.51 67.15L180.81 54.26A147 147 0 0 1 190.39 53.31L191.24 66.29A134 134 0 0 0 182.51 67.15Z" fill="var(--inlay)"/><path d="M180.81 54.26L179.12 41.37A160 160 0 0 1 189.54 40.34L190.39 53.31A147 147 0 0 0 180.81 54.26Z" fill="var(--rosewood)"/><path d="M191.24 66.29L190.39 53.31A147 147 0 0 1 200.00 53.00L200.00 66.00A134 134 0 0 0 191.24 66.29Z" fill="var(--spruce-hi)"/><path d="M190.39 53.31L189.54 40.34A160 160 0 0 1 200.00 40.00L200.00 53.00A147 147 0 0 0 190.39 53.31Z" fill="var(--gold)"/></g><circle class="ring" cx="200" cy="200" r="165" fill="none" stroke="var(--inlay)" stroke-width="1"/><circle class="ring" cx="200" cy="200" r="170" fill="none" stroke="var(--rosewood)" stroke-width="1.5"/><circle class="ring" cx="200" cy="200" r="186" fill="none" stroke="var(--gold)" stroke-width="0.75"/></svg>
+      <h1 class="names">Morgan Peterson<span class="amp">and</span>Stephen Burling</h1>
+    </div>
+    <p class="when"><time datetime="2027-06-18">Friday, June 18, 2027</time></p>
+    <p class="where">The Rosette, Austin, Texas</p>
+  </header>
+
   <main>
-    <h1>Morgan &amp; Stephen</h1>
-    <p>Save the date! Details coming soon.</p>
+    <section aria-labelledby="details">
+      <h2 id="details">The details</h2>
+      <dl>
+        <dt>When</dt>
+        <dd>Friday, June 18, 2027<br><span class="muted">Times will be on the invitation.</span></dd>
+        <dt>Where</dt>
+        <dd>The Rosette<br>3908 Avenue B, Suite 116<br>Austin, TX 78751<br>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Rosette%2C%203908%20Avenue%20B%2C%20Austin%2C%20TX%2078751">Open in Maps</a></dd>
+        <dt>The venue</dt>
+        <dd>A small concert hall in the historic Baker School building in Hyde Park, home of Austin Classical Guitar.</dd>
+        <dt>Parking</dt>
+        <dd>Free parking on site.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="rsvp">
+      <h2 id="rsvp">RSVP</h2>
+      <p>Formal invitations will follow. Once they're out, you'll RSVP right here.</p>
+    </section>
+
+    <section aria-labelledby="registry">
+      <h2 id="registry">Registry</h2>
+      <p>Our registry is on its way. Check back here soon.</p>
+    </section>
+
+    <section aria-labelledby="travel">
+      <h2 id="travel">Getting to Austin</h2>
+      <p>Fly into Austin-Bergstrom International Airport (AUS). Hotel suggestions are coming soon.</p>
+    </section>
   </main>
+
+  <footer>We can't wait to celebrate with you.</footer>
 </body>
 </html>
