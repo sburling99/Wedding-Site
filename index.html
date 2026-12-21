@@ -3,18 +3,250 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Morgan &amp; Stephen</title>
+  <title>Morgan &amp; Stephen | June 18, 2027</title>
+  <meta name="description" content="Morgan Peterson and Stephen Burling are getting married on June 18, 2027 at The Rosette in Austin, Texas.">
+  <meta property="og:title" content="Morgan &amp; Stephen">
+  <meta property="og:description" content="Friday, June 18, 2027 at The Rosette, Austin, Texas">
+  <meta name="theme-color" content="#5A86AD">
+  <link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rita-smith.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: Georgia, serif; background: #faf8f5; color: #333; text-align: center; }
-    h1 { font-weight: normal; font-size: 2.5rem; margin: 0 0 .5rem; }
-    p { font-size: 1.1rem; color: #777; }
+    @font-face { font-family: "EB Garamond"; font-weight: 400; font-display: swap;
+      src: url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2"); }
+    @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap;
+      src: url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2"); }
+    @font-face { font-family: "EB Garamond"; font-weight: 500; font-display: swap;
+      src: url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2"); }
+    /* Rita Smith (Claude Pelletier, 2012): only for the names. Single weight. */
+    @font-face { font-family: "Rita Smith"; font-weight: 400; font-display: swap;
+      src: url(fonts/rita-smith.woff2) format("woff2"); }
+
+    :root {
+      --cream: #FBF2DF;   /* the one cream: card, lettering on the photo, footer */
+      --ink: #282842;     /* navy from the save-the-date outline and letter shadows */
+      --text: #2B2B2B;
+      --muted: #6B6B6B;
+      --accent: #5A86AD;  /* dusty blue */
+      --rule: #E4D6BC;
+      --sky: #A9A3B8;     /* fallback while the photo loads */
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--sky);
+      color: var(--text);
+      font: 400 1.1875rem/1.6 "EB Garamond", Garamond, Georgia, serif;
+      text-align: center;
+    }
+    a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    /* Backdrop: the right half of the save-the-date's back (bats at the top, sky, trees at
+       the bottom; the address lines removed from the image). It sits fixed behind the page
+       and slides up as you scroll, slower than the page: bats at the top of the site, the
+       trees arriving at the bottom (the script at the end sets --bg-y).
+       Width is the screen width, or on phones 111% of screen height so it's taller than
+       the screen with room to travel; on phones it's centered a bit right of middle so the
+       big bat and part of the flock are both in view. */
+    .backdrop {
+      position: fixed; top: 0; left: 50%; z-index: -1;
+      width: max(100vw, 111vh);
+      aspect-ratio: 1817 / 1996;
+      background: var(--sky) url(images/backdrop.jpg) center / cover no-repeat;
+      transform: translate3d(var(--bx, -50%), var(--bg-y, 0px), 0);
+      will-change: transform;
+    }
+    @media (max-width: 699px) { .backdrop { --bx: -55%; } }
+
+    /* Opening screen: just the sky, bats and names. The names sit at the exact middle of
+       the screen; the date and place hang just below them without pushing them off center.
+       The card comes in below as you scroll; the header lags a little so the card slides
+       over it. */
+    .hero {
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 1.25rem;
+      color: var(--cream);
+      transform: translate3d(0, var(--hero-shift, 0px), 0);
+      will-change: transform;
+    }
+    .hero-text { position: relative; }
+    .hero-sub { position: absolute; top: 100%; left: 0; right: 0; padding-top: 1.25rem; }
+
+    /* Small arrow at the bottom of the opening screen hinting there's more below. Same
+       cream and soft shadow as the date and place. Tapping it jumps to the details. It
+       drifts gently and fades out as soon as you start scrolling (motion off for reduced
+       motion). */
+    .hero { position: relative; }
+    .scroll-hint {
+      position: absolute; left: 50%; bottom: 1.25rem;
+      transform: translateX(-50%);
+      padding: .5rem 1rem;   /* bigger tap target */
+      color: var(--cream);
+      font: 500 1.6rem/1 "EB Garamond", Garamond, Georgia, serif;
+      text-decoration: none;
+      text-shadow: 0 1px 2px rgba(40, 40, 66, .85), 0 0 10px rgba(40, 40, 66, .55);
+      opacity: .85;
+    }
+    .scroll-hint span { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-hint span { animation: hint-drift 2.4s ease-in-out infinite; }
+      @supports (animation-timeline: scroll()) {
+        .scroll-hint {
+          animation: hint-out linear both;
+          animation-timeline: scroll();
+          animation-range: 0 12vh;
+        }
+      }
+    }
+    @keyframes hint-drift {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(.3rem); }
+    }
+    @keyframes hint-out {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* The card rises and fades in as it scrolls into view. Pure CSS, driven by the card's
+       own scroll position, so it can never get stuck hidden; browsers without support
+       simply show the card. */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        main {
+          animation: card-in linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 35%;
+        }
+      }
+    }
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(2.5rem); }
+      to   { opacity: 1; transform: none; }
+    }
+    h1 {
+      margin: 0;
+      font-family: "Rita Smith", "EB Garamond", Georgia, serif;
+      font-weight: 400;
+      font-synthesis: none;   /* Rita has one weight; never fake bold or italic */
+      font-size: clamp(2.6rem, 11vw, 3.75rem);
+      line-height: 1.05;
+      text-shadow: .04em .05em 0 #1B1B2E;   /* crisp offset like the card lettering, a shade darker than --ink */
+    }
+    h1 .amp { display: block; font-size: .55em; margin: .3em 0 .25em; }
+    .date, .place {
+      margin: 0;
+      font-weight: 500;
+      text-shadow: 0 1px 2px rgba(40, 40, 66, .85), 0 0 10px rgba(40, 40, 66, .55);
+    }
+    .date { font-size: 1.3rem; }
+    .place { margin-top: .35rem; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; }
+
+    /* Details on a cream card with the postcard's navy outline */
+    main {
+      position: relative; z-index: 1;   /* card passes over the header while scrolling */
+      width: calc(100% - 1.5rem); max-width: 36rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 2rem;
+      background: var(--cream);
+      border: 1.5px solid var(--ink); border-radius: 14px;
+    }
+    section::before {
+      content: "";
+      display: block;
+      width: 3.5rem;
+      margin: 2.25rem auto;
+      border-top: 1px solid var(--rule);
+    }
+    section:first-of-type::before { display: none; }
+    h2 { margin: 0 0 .75rem; font-weight: 400; font-size: 1.75rem; line-height: 1.2; }
+    p { margin: 0 0 .75rem; }
+    .muted { color: var(--muted); }
+    .address { margin-bottom: .5rem; }
+
+    footer {
+      padding: 4rem 1.25rem 3rem;
+      color: var(--cream);
+      font-style: italic;
+      text-shadow: 0 1px 2px rgba(40, 40, 66, .85), 0 0 10px rgba(40, 40, 66, .55);
+    }
   </style>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Morgan Peterson<span class="amp">&amp;</span>Stephen Burling</h1>
+      <div class="hero-sub">
+        <p class="date"><time datetime="2027-06-18">Friday, June 18, 2027</time></p>
+        <p class="place">The Rosette &middot; Austin, Texas</p>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#details" aria-label="Scroll to details"><span aria-hidden="true">&darr;</span></a>
+  </header>
+
   <main>
-    <h1>Morgan &amp; Stephen</h1>
-    <p>Save the date! Details coming soon.</p>
+
+    <section aria-labelledby="details">
+      <h2 id="details">Details</h2>
+      <p class="muted">Ceremony and reception times will be on the invitation.</p>
+      <p class="address">The Rosette<br>3908 Avenue B, Suite 116<br>Austin, TX 78751</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Rosette%2C%203908%20Avenue%20B%2C%20Austin%2C%20TX%2078751" target="_blank" rel="noopener">Open in Maps</a></p>
+      <p class="muted">Free parking on site.</p>
+    </section>
+
+    <section aria-labelledby="rsvp">
+      <h2 id="rsvp">RSVP</h2>
+      <p>Formal invitations will follow. Once they're out, you can RSVP right here.</p>
+    </section>
+
+    <section aria-labelledby="registry">
+      <h2 id="registry">Registry</h2>
+      <p>Your presence is the best gift! If you'd like to give something more, our registry is on the link below.</p>
+      <p><a href="https://www.myregistry.com/giftlist/morganandstephen" target="_blank" rel="noopener">View our registry</a></p>
+    </section>
+
+    <section aria-labelledby="travel">
+      <h2 id="travel">Travel</h2>
+      <p>Fly into Austin-Bergstrom International Airport (AUS), hotel suggestions coming soon.</p>
+    </section>
   </main>
+
+  <footer>We can't wait to celebrate with you!</footer>
+  <script>
+    // Backdrop: slides from its top (bats) to its bottom (trees) over the length of the
+    // page, so it moves slower than the page itself. Runs for everyone, since it's tied
+    // directly to scrolling. Extra, off for people who prefer reduced motion: the header
+    // lags slightly behind the page. (The card's fade-in is pure CSS, above.)
+    (function () {
+      var root = document.documentElement, pending = false;
+      var backdrop = document.querySelector('.backdrop');
+      var motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function update() {
+        var y = Math.max(0, window.scrollY), vh = window.innerHeight;
+        var range = Math.max(1, root.scrollHeight - vh);
+        var travel = Math.max(0, backdrop.offsetHeight - vh);
+        root.style.setProperty('--bg-y', (-Math.min(1, y / range) * travel).toFixed(1) + 'px');
+        if (motion) {
+          root.style.setProperty('--hero-shift', Math.min(y * 0.2, vh * 0.5).toFixed(1) + 'px');
+        }
+        pending = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!pending) { pending = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      // Arrow on the opening screen: glide down to the details (instant for reduced motion).
+      document.querySelector('.scroll-hint').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('details').scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
+      });
+      window.addEventListener('resize', update);
+      window.addEventListener('load', update);
+      update();
+    })();
+  </script>
 </body>
 </html>
